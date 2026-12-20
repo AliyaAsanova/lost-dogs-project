@@ -1,0 +1,95 @@
+
+=== Q1 - How many animals arrive each year and how many leave alive? ===
+year  intakes  left_alive_pct  avg_days_in_shelter
+2017     4825            77.0                 13.0
+2018     4426            73.8                 13.3
+2019     4175            83.4                 21.5
+2020     2420            83.8                 15.1
+2021     1842            78.2                 25.6
+2022     3668            77.3                 23.5
+2023     3988            79.5                 24.6
+2024     4396            80.7                 18.5
+
+=== Q2 - Which animals come to the shelter? (3-table JOIN) ===
+animal_type  intakes  returned_pct  adopted_pct  euthanasia_pct
+        cat    14109           2.2         24.4            18.8
+        dog     9759          29.2         26.2             6.6
+       bird     2075           0.6          1.6            24.7
+       wild     1412           0.0          0.0            62.2
+      other     1331           1.3          1.4            50.1
+     rabbit      526           1.5         28.5            13.3
+    reptile      343           4.4          4.1             6.1
+ guinea pig      172           1.2         33.7             2.9
+  livestock       10           0.0         60.0            10.0
+  amphibian        3           0.0          0.0             0.0
+
+=== Q3 - Stray dogs: what happens to them? ===
+    outcome_type  dogs  pct  avg_days
+ return to owner  2279 31.3       2.3
+        adoption  1967 27.0      35.5
+        transfer  1492 20.5       7.7
+          rescue   992 13.6      24.6
+      euthanasia   361  5.0      16.6
+ foster to adopt    61  0.8      28.8
+            died    51  0.7       4.9
+       homefirst    40  0.5      25.8
+       transport    37  0.5      33.8
+        disposal     3  0.0      10.7
+         missing     3  0.0       2.0
+return to rescue     3  0.0      15.7
+
+=== Q4 - Stray dogs returned to the owner, by age group (CASE) ===
+         age_group  dogs  returned_pct
+1) puppy (under 1)  1302          12.2
+    2) young (1-3)  3103          27.2
+    3) adult (4-8)  1875          37.9
+    4) senior (9+)   855          58.9
+    5) age unknown   154          39.0
+
+=== Q5 - "Frequent visitors": animals with the most stays in the shelter (HAVING) ===
+animal_id animal_name animal_type  stays  times_returned_to_owner first_intake last_intake
+  A637086       Rifle         dog      8                        8   2019-12-04  2024-05-27
+  A637269       Bruno         dog      7                        3   2019-12-07  2023-03-17
+  A279626        Lane         dog      6                        5   2017-05-23  2018-06-16
+  A610057      Thanos         dog      6                        6   2018-06-21  2024-01-12
+  A354875     Lil Man         dog      5                        5   2017-05-23  2018-02-25
+  A542375        Maya         dog      5                        5   2018-07-08  2018-12-15
+  A555597  Koda/Simba         dog      5                        5   2018-05-08  2024-02-29
+  A606927       Akela         dog      5                        4   2018-04-30  2019-10-25
+  A609682       Shilo         dog      5                        4   2018-06-14  2018-09-16
+  A619058       Jerry         dog      5                        5   2018-12-19  2023-02-11
+
+=== Q6 - Stray dogs by city: where are lost dogs returned most often? ===
+jurisdiction  stray_dogs  returned_pct
+Los Alamitos          83          59.0
+    Cerritos         451          44.6
+ Signal Hill         174          35.6
+  Long Beach        6440          30.3
+
+=== Q7 - Busiest months for stray dogs and cats ===
+month  stray_dogs  stray_cats
+   01         668         457
+   02         631         460
+   03         596         733
+   04         521        1173
+   05         599        1644
+   06         672        1639
+   07         630        1285
+   08         674        1423
+   09         667        1504
+   10         639        1242
+   11         554         659
+   12         548         515
+
+=== Q8 - Dogs that waited much longer than the average dog (subquery) ===
+     animal_name intake_date outcome_type  days_in_shelter
+           Rufus  2019-08-14       rescue             1046
+         Cayenne  2020-02-21       rescue              855
+          Ginger  2020-03-08       rescue              839
+           Socks  2017-12-30      missing              730
+           Tanya  2022-11-20     adoption              600
+Mr. Pugglesworth  2023-08-12     adoption              485
+             Ivy  2021-11-16     adoption              477
+            Niko  2021-09-29     adoption              462
+        Fletcher  2023-01-21     adoption              446
+           Pecan  2021-09-17     adoption              434
